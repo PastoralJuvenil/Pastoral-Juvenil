@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Bienvenidos a Pastoral Juvenil</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(-45deg, #ff4e50, #f9d423, #24c6dc, #5433ff);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% {background-position: 0% 50%;}
+            50% {background-position: 100% 50%;}
+            100% {background-position: 0% 50%;}
+        }
+
+        header {
+            background-color: rgba(0,0,0,0.6);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            font-size: 2em;
+            border-bottom: 5px solid #fff;
+        }
+
+        header h2 {
+            font-size: 1.2em;
+            margin-top: 10px;
+            color: white; /* Subtítulo en blanco */
+            font-weight: bold;
+            letter-spacing: 2px;
+            opacity: 0;
+            animation: fadeIn 2s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        section {
+            margin: 20px;
+            padding: 20px;
+            background-color: rgba(255,255,255,0.85);
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+        }
+
+        section:hover {
+            transform: scale(1.05);
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        p {
+            font-size: 1.1em;
+            color: #555;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        input, textarea {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1em;
+        }
+
+        button {
+            padding: 10px;
+            background-color: #5433ff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+        }
+
+        button:hover {
+            background-color: #24c6dc;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 8px 12px;
+            background-color: #24c6dc;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        a:hover {
+            background-color: #5433ff;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Bienvenidos a Pastoral Juvenil</h1>
+        <h2>"QUIÉN COMO DIOS, NADIE COMO DIOS"</h2>
+    </header>
+
+    <!-- Secciones de redes sociales -->
+    <section>
+        <h2>WhatsApp</h2>
+        <p>Únete a nuestro canal de WhatsApp para estar en contacto directo.</p>
+        <a href="https://whatsapp.com/channel/0029Vb7UmQ235fLxhrn8xd43" target="_blank">Ir a WhatsApp</a>
+    </section>
+
+    <section>
+        <h2>Facebook</h2>
+        <p>Síguenos en Facebook para conocer nuestras actividades y eventos.</p>
+        <a href="https://www.facebook.com/share/1EK8k1Vqac/" target="_blank">Ir a Facebook</a>
+    </section>
+
+    <section>
+        <h2>TikTok</h2>
+        <p>Descubre nuestros videos en TikTok y comparte la alegría de la Pastoral Juvenil.</p>
+        <a href="https://www.tiktok.com/@pastoral.juvenil9903?_r=1&_t=ZS-94TGYNW2R0O" target="_blank">Ir a TikTok</a>
+    </section>
+
+    <section>
+        <h2>Instagram</h2>
+        <p>Encuéntranos en Instagram para ver fotos y momentos especiales.</p>
+        <a href="https://www.instagram.com/pastoral._.juvenil?igsh=Z2dmOHZzcm5pb2dt" target="_blank">Ir a Instagram</a>
+    </section>
+
+    <!-- Formulario -->
+    <section>
+        <h2>Formulario de Inscripción</h2>
+        <p>Si estás interesado o interesada en participar en nuestro retiro juvenil, te invitamos a completar el siguiente formulario con tus datos. Tu respuesta nos ayudará a conocerte mejor y preparar juntos una experiencia significativa.</p>
+        
+        <form id="inscripcionForm">
+            <label for="nombre">Nombre:</label>
+            <input type="text" id="nombre" name="nombre" required>
+
+            <label for="direccion">Dirección:</label>
+            <input type="text" id="direccion" name="direccion" required>
+
+            <label for="edad">Edad:</label>
+            <input type="number" id="edad" name="edad" min="10" max="100" required>
+
+            <label for="telefono">Número de teléfono:</label>
+            <input type="tel" id="telefono" name="telefono" required>
+
+            <label for="motivo">¿Por qué quieres ir al retiro?</label>
+            <textarea id="motivo" name="motivo" rows="3" required></textarea>
+
+            <label for="expectativas">¿Qué esperas o buscas del retiro?</label>
+            <textarea id="expectativas" name="expectativas" rows="3" required></textarea>
+
+            <label for="participacion">¿Has participado en algún movimiento o asociación religiosa? ¿Cuál?</label>
+            <input type="text" id="participacion" name="participacion">
+
+            <label for="medicamento">¿Tomas algún medicamento en específico? Menciona cuál:</label>
+            <input type="text" id="medicamento" name="medicamento">
+
+            <button type="submit">Enviar inscripción</button>
+        </form>
+    </section>
+
+    <script>
+        document.getElementById("inscripcionForm").addEventListener("submit", function(e){
+            e.preventDefault();
+
+            const data = {
+                nombre: document.getElementById("nombre").value,
+                direccion: document.getElementById("direccion").value,
+                edad: document.getElementById("edad").value,
+                telefono: document.getElementById("telefono").value,
+                motivo: document.getElementById("motivo").value,
+                expectativas: document.getElementById("expectativas").value,
+                participacion: document.getElementById("participacion").value,
+                medicamento: document.getElementById("medicamento").value
+            };
+
+            fetch("https://script.google.com/macros/s/AKfycbxcxsyB1tnl8BWElYYZjLB0p2_n3iv06vvNxhWoYqhzc6qC4xoTxD34f6FJy-GUJp7m/exec", {  // <-- Aquí pega la URL de tu Web App de Apps Script
+                method: "POST",
+                body: JSON.stringify(data)
+            })
+            .then(response => response.text())
+            .then(text => alert(text))
+            .catch(error => alert("Error al enviar: " + error));
+        });
+    </script>
+</body>
+</html>
